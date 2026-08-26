@@ -1,6 +1,7 @@
-import { GameController, MagnifyingGlass } from "@phosphor-icons/react/dist/ssr";
+import { MagnifyingGlass } from "@phosphor-icons/react/dist/ssr";
 import { GAMES } from "@/lib/catalog";
 import { formatIDR } from "@/lib/format";
+import { MARKS } from "./GameMarks";
 
 const CATEGORIES = [
   { id: "MOBA", label: "MOBA", count: 18 },
@@ -71,11 +72,7 @@ export function GamesSection() {
                     className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[10px]"
                     style={{ background: g.hue }}
                   >
-                    <GameController
-                      size={36}
-                      weight="fill"
-                      className="text-white/85"
-                    />
+                    {MARKS[g.id]?.(g)}
                     <span className="absolute right-2 top-2 rounded-[6px] bg-black/35 px-1.5 py-0.5 font-mono text-[9.5px] text-white/85">
                       {g.category}
                     </span>

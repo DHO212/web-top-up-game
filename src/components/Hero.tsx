@@ -1,4 +1,5 @@
 import { ArrowRight, PlayCircle } from "@phosphor-icons/react/dist/ssr";
+import Image from "next/image";
 import { HeroSimulator } from "./HeroSimulator";
 
 export function Hero() {
@@ -84,8 +85,28 @@ export function Hero() {
           </dl>
         </div>
 
-        {/* Right column. Real component preview, not a div-screenshot. */}
-        <div className="flex justify-center lg:justify-end">
+        {/* Right column. Real lifestyle photo + live simulator on top. */}
+        <div className="relative flex justify-center lg:justify-end">
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 overflow-hidden rounded-[28px]"
+          >
+            <Image
+              src="https://picsum.photos/seed/rerate-hero-gaming-setup/900/1000"
+              alt=""
+              width={900}
+              height={1000}
+              priority
+              className="h-full w-full object-cover opacity-40"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(160deg, rgba(10,12,16,0.7) 0%, rgba(10,12,16,0.92) 60%, rgba(10,12,16,0.98) 100%)",
+              }}
+            />
+          </div>
           <HeroSimulator />
         </div>
       </div>

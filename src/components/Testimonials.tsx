@@ -1,4 +1,11 @@
+import Image from "next/image";
 import { TESTIMONIALS } from "@/lib/catalog";
+
+// Real-feeling portrait placeholders. Picsum seeded with the testimonial name
+// so the same person keeps the same face across renders.
+function avatarSeed(name: string) {
+  return encodeURIComponent(`rerate-${name.toLowerCase().replace(/\s+/g, "-")}`);
+}
 
 export function Testimonials() {
   return (
@@ -20,9 +27,18 @@ export function Testimonials() {
               <blockquote className="text-[15px] leading-[1.55] text-[var(--color-ink)]">
                 {`"${t.quote}"`}
               </blockquote>
-              <figcaption className="mt-5 border-t border-[var(--color-line)] pt-4 text-[12.5px]">
-                <div className="font-medium text-[var(--color-ink)]">{t.name}</div>
-                <div className="text-[var(--color-ink-3)]">{t.role}</div>
+              <figcaption className="mt-5 flex items-center gap-3 border-t border-[var(--color-line)] pt-4">
+                <Image
+                  src={`https://picsum.photos/seed/${avatarSeed(t.name)}/96/96`}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 rounded-full border border-[var(--color-line)] object-cover"
+                />
+                <div className="text-[12.5px]">
+                  <div className="font-medium text-[var(--color-ink)]">{t.name}</div>
+                  <div className="text-[var(--color-ink-3)]">{t.role}</div>
+                </div>
               </figcaption>
             </li>
           ))}
