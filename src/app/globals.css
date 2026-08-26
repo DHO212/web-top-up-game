@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* === DESIGN TOKENS ===
+   Project: ReRate - game top-up
+   Read: premium consumer + dark tech
+   Family: Cold luxury + cobalt accent (NOT beige+brass, NOT AI purple)
+   Locked across the page: one accent, one neutral family, one corner radius scale.
+*/
+
+@theme {
+  /* Type */
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Surface (off-black, never #000) */
+  --color-bg: #0a0c10;
+  --color-surface: #11141a;
+  --color-surface-2: #161a22;
+  --color-line: #1f242e;
+
+  /* Text */
+  --color-ink: #f3f5f8;
+  --color-ink-2: #b8bfcc;
+  --color-ink-3: #7a8294;
+
+  /* Single accent: cobalt, desaturated, applied across the whole page */
+  --color-accent: #2d6bff;
+  --color-accent-2: #6c92ff;
+  --color-accent-ink: #f3f5f8;
+
+  /* Status pop: acid lime used only for "live" / "instant" states */
+  --color-pulse: #c6ff4d;
+
+  /* Radii: one scale, applied consistently */
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+}
+
+/* System font fallback setup; we'll self-host Geist + Outfit via @font-face below.
+   Using font-display: swap to avoid FOIT. */
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local("Geist"), local("Geist Fallback");
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local("Outfit"), local("Outfit Fallback");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local("Geist Mono"), local("Geist Mono Fallback");
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Reduced motion: respect user preference at the CSS layer too. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Utility: a hairline divider used for spec rows, replacing the "border-t + border-b" slop. */
+.hairline {
+  border-color: var(--color-line);
+}
+
+/* A small reusable focus ring that passes AA on the dark surface. */
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
